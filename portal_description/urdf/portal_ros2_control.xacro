@@ -1,23 +1,53 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!-- The mock mirrors commanded positions into feedback. It drives no motors. -->
-  <xacro:macro name="portal_ros2_control" params="name">
+  <!-- The Synapticon example currently supports one axis per component in mock mode. -->
+  <xacro:macro name="portal_synapticon_mock_axis" params="name joint limit maximum_velocity">
     <ros2_control name="${name}" type="system">
       <hardware>
-        <plugin>mock_components/GenericSystem</plugin>
+        <plugin>synapticon_axis_hardware/SynapticonAxisSystem</plugin>
+        <param name="backend">mock</param>
+        <param name="minimum_position_m">${-limit}</param>
+        <param name="maximum_position_m">${limit}</param>
+        <param name="maximum_velocity_m_s">${maximum_velocity}</param>
       </hardware>
-      <joint name="rail_center_joint">
-        <command_interface name="position"/>
+      <joint name="${joint}">
+        <command_interface name="position">
+          <param name="min">${-limit}</param>
+          <param name="max">${limit}</param>
+        </command_interface>
         <state_interface name="position">
           <param name="initial_value">0.0</param>
         </state_interface>
-      </joint>
-      <joint name="ur20_mount_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
+        <state_interface name="velocity"/>
       </joint>
     </ros2_control>
+  </xacro:macro>
+
+  <xacro:macro name="portal_ros2_control" params="name mode rail_limit mount_limit maximum_velocity">
+    <xacro:if value="${mode == 'generic_mock'}">
+      <ros2_control name="${name}" type="system">
+        <hardware>
+          <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <joint name="rail_center_joint">
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+        </joint>
+        <joint name="ur20_mount_joint">
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+        </joint>
+      </ros2_control>
+    </xacro:if>
+    <xacro:if value="${mode == 'synapticon_mock'}">
+      <xacro:portal_synapticon_mock_axis name="${name}Rail" joint="rail_center_joint"
+        limit="${rail_limit}" maximum_velocity="${maximum_velocity}"/>
+      <xacro:portal_synapticon_mock_axis name="${name}Mount" joint="ur20_mount_joint"
+        limit="${mount_limit}" maximum_velocity="${maximum_velocity}"/>
+    </xacro:if>
   </xacro:macro>
 </robot>

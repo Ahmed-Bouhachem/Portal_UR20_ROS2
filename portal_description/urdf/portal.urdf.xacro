@@ -3,6 +3,7 @@
 <robot name="portal" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="include_ur20" default="true"/>
   <xacro:arg name="portal_mock" default="false"/>
+  <xacro:arg name="portal_hardware" default="generic_mock"/>
   <!-- All dimensions are metres. The STL files are in millimetres. -->
   <xacro:property name="mesh_scale" value="0.001 0.001 0.001"/>
   <xacro:property name="side_rail_length" value="12.0"/>
@@ -27,7 +28,9 @@
   <xacro:include filename="$(find portal_description)/urdf/portal_ros2_control.xacro"/>
 
   <xacro:if value="$(arg portal_mock)">
-    <xacro:portal_ros2_control name="PortalMockHardware"/>
+    <xacro:portal_ros2_control name="PortalMockHardware"
+      mode="$(arg portal_hardware)" rail_limit="${slide_limit}"
+      mount_limit="${mount_slide_limit}" maximum_velocity="0.05"/>
   </xacro:if>
 
   <!-- world stays at floor level. The fixed joint raises the entire portal. -->

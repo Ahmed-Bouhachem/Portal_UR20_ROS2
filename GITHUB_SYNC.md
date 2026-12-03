@@ -40,6 +40,8 @@ changes from that laptop still requires GitHub authentication.
 
 This launch controls mock joints only. The current Git repository does not
 contain a Synapticon hardware driver or a motor-ready launch.
+The optional `hardware_mode:=synapticon_mock` uses a plugin from the separate
+`SynapticonMotor` workspace; see [portal_controller/README.md](portal_controller/README.md).
 
 ## After each change
 

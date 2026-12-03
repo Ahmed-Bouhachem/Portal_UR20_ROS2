@@ -16,11 +16,14 @@ def generate_launch_description():
     robot_description = Command([
         FindExecutable(name='xacro'), ' ',
         str(description_share / 'urdf' / 'portal.urdf.xacro'),
-        ' include_ur20:=false portal_mock:=true',
+        ' include_ur20:=false portal_mock:=true portal_hardware:=',
+        LaunchConfiguration('hardware_mode'),
     ])
 
     return LaunchDescription([
         DeclareLaunchArgument('launch_rviz', default_value='true'),
+        DeclareLaunchArgument('hardware_mode', default_value='generic_mock',
+                              choices=['generic_mock', 'synapticon_mock']),
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
