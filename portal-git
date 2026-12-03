@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$workspace_dir"
+
+# This workspace has a reserved, read-only .git directory. Keep local Git
+# history in .portal_git instead. A normal clone can use this script too.
+if [[ -d "$workspace_dir/.portal_git" ]]; then
+  export GIT_DIR="$workspace_dir/.portal_git"
+  export GIT_WORK_TREE="$workspace_dir"
+fi
+
+exec git "$@"

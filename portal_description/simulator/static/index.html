@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal URDF Simulator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">PORTAL / DIGITAL MODEL</div>
+      <h1>URDF simulator</h1>
+    </div>
+    <div class="mode"><span class="mode-dot"></span><span id="mode-label">Simulation only · no hardware connection</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="viewer-card" aria-label="3D robot view">
+      <div id="viewport"></div>
+      <div class="viewer-tools">
+        <button id="view-home" type="button">Reset camera</button>
+        <button id="view-robot" type="button">Focus UR20</button>
+        <label><input id="roof-toggle" type="checkbox" checked> Roof</label>
+        <label><input id="grid-toggle" type="checkbox" checked> Grid</label>
+      </div>
+      <div class="viewer-hint">Drag to orbit · Scroll to zoom · Right drag to pan</div>
+      <div id="viewer-status" class="viewer-status">Loading URDF and meshes…</div>
+    </section>
+
+    <aside class="controls-card">
+      <div class="controls-head">
+        <div>
+          <div class="eyebrow">JOINT POSITIONS</div>
+          <h2>Move the model</h2>
+        </div>
+        <button id="reset-joints" type="button">Home</button>
+      </div>
+      <p id="control-intro" class="intro">The sliders use the limits in <code>portal.urdf</code>. Sliding axes are in metres; UR20 joints are shown in degrees.</p>
+      <div id="joint-controls"></div>
+      <p id="limit-notice" class="notice">Kinematic preview: joint limits are checked. Collision and physical dynamics are not simulated.</p>
+      <p id="api-status" class="api-status" role="status">Ready</p>
+    </aside>
+  </main>
+
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/vendor/OrbitControls.js"></script>
+  <script src="/static/vendor/STLLoader.js"></script>
+  <script src="/static/simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# ROS workspace output; rebuild on each laptop.
+/build/
+/install/
+/log/
+
+# Python and editor state.
+__pycache__/
+*.py[cod]
+.vscode/
+
+# Local machine or agent state.
+.aws/
+.codex/
+.agents/
+.portal_git/
+
+# One-time transfer archives are not source files.
+portal-workspace-source-*.tar.gz
