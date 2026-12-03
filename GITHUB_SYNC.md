@@ -1,29 +1,24 @@
 # Keep the portal workspace in sync with GitHub
 
-Use a private repository approved for this project. The source includes the
-portal meshes and code; `build/`, `install/`, `log/`, editor state, and the
-one-time transfer archive are excluded by `.gitignore`.
+The source is published at
+<https://github.com/Ahmed-Bouhachem/Portal_UR20_ROS2>. This repository is
+public. It contains the portal meshes and code; `build/`, `install/`, `log/`,
+editor state, and the one-time transfer archive are excluded by `.gitignore`.
 
-## First push from this laptop
+## Git on this laptop
 
 This workspace has an empty, read-only `.git` directory reserved by the local
 environment. Use `./portal-git` here; it runs normal Git with local history in
 `.portal_git/`. A clone on the work laptop uses ordinary `git` commands.
 
-After creating an empty private GitHub repository, replace `<REPOSITORY_URL>`
-with its HTTPS or SSH clone URL:
-
-```bash
-cd /home/ghost/portal/src
-./portal-git remote add origin <REPOSITORY_URL>
-./portal-git push -u origin main
-```
+The repository is already connected on this laptop through SSH, and the first
+upload is complete. Use `./portal-git` for the commands below.
 
 ## First clone on the work laptop
 
 ```bash
 mkdir -p ~/portal_ws/src
-git clone <REPOSITORY_URL> ~/portal_ws/src/portal_project
+git clone git@github.com:Ahmed-Bouhachem/Portal_UR20_ROS2.git ~/portal_ws/src/portal_project
 cd ~/portal_ws
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
@@ -32,16 +27,23 @@ source install/setup.bash
 ros2 launch portal_controller portal_mock.launch.py
 ```
 
+Before cloning through SSH, add the work laptop's SSH public key to your
+GitHub account and check the connection with `ssh -T git@github.com`. An HTTPS
+clone also works for reading this public repository, but pushing changes from
+that laptop still requires GitHub authentication.
+
 This launch controls mock joints only. The current Git repository does not
 contain a Synapticon hardware driver or a motor-ready launch.
 
 ## After each change
 
-On this laptop, commit and push source edits:
+On this laptop, pull before editing, then commit and push source edits:
 
 ```bash
 cd /home/ghost/portal/src
-./portal-git add portal_description portal_controller README.md GITHUB_SYNC.md
+./portal-git pull --ff-only
+./portal-git add -A
+./portal-git status
 ./portal-git commit -m "Describe the change"
 ./portal-git push
 ```
