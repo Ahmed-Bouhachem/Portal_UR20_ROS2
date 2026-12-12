@@ -1,0 +1,16 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    axis1_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+axis1_trajectory_controller:
+  ros__parameters:
+    joints:
+      - rail_center_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position

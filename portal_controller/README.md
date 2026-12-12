@@ -54,6 +54,32 @@ the commanded positions at up to 0.05 m/s in the simulation. The
 `SynapticonMotor` source is separate from this Git repository, so the work
 laptop also needs that package before this optional mode can run.
 
+### Control only the first portal axis
+
+For the first controller integration, run the dedicated one-axis launch after
+sourcing both workspaces as above:
+
+```bash
+ros2 launch portal_controller portal_axis1.launch.py
+```
+
+This starts `axis1_trajectory_controller` for `rail_center_joint`. The
+`ur20_mount_joint` stays at zero. RViz is optional: add `launch_rviz:=true` to
+the command if you want to see the motion. There is no web app in this launch.
+
+In another sourced terminal, check the controller and send a small position
+goal in metres:
+
+```bash
+ros2 control list_controllers
+ros2 action send_goal /axis1_trajectory_controller/follow_joint_trajectory \
+  control_msgs/action/FollowJointTrajectory \
+  '{trajectory: {joint_names: [rail_center_joint], points: [{positions: [0.05], time_from_start: {sec: 2}}]}}'
+```
+
+Send `0.0` to return to the start position. The Synapticon plugin is still in
+`mock` mode here; this is a ROS 2 controller test with no EtherCAT connection.
+
 The example plugin accepts exactly one joint and rejects `backend=ethercat`.
 Real portal motion will require one coordinated multi-axis hardware interface
 with one EtherCAT master, calibrated motor-to-metre conversion, homing, and
